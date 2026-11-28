@@ -20,7 +20,12 @@ export async function buildApp(): Promise<ReturnType<typeof Fastify>> {
   registerErrorHandler(app);
 
   app.addHook('onReady', async () => {
-    await connectMongo();
+    try {
+      await connectMongo();
+      app.log.info('MongoDB connected');
+    } catch (error) {
+      app.log.warn({ error }, 'MongoDB connection unavailable; continuing startup');
+    }
   });
 
   app.addHook('onClose', async () => {

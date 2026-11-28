@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PDFAssess - Lesson 2 Exercise 1</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #1e293b;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .brand {
+            color: #2563eb;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+
+        .instructions {
+            background: #eff6ff;
+            border-left: 4px solid #2563eb;
+            padding: 15px;
+            border-radius: 5px;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .conversation {
+            padding: 25px;
+            background: #faf9f5;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+        }
+
+        .conversation-row {
+            display: flex;
+            align-items: baseline;
+            gap: 15px;
+            padding: 12px 0;
+        }
+
+        .speaker {
+            width: 100px;
+            flex-shrink: 0;
+            font-weight: bold;
+            color: #334155;
+        }
+
+        .sentence {
+            flex: 1;
+            font-size: 17px;
+            line-height: 2.4;
+        }
+
+        .answer-input {
+            width: 95px;
+            padding: 7px;
+            font-size: 16px;
+            text-align: center;
+            border: none;
+            border-bottom: 2px solid #2563eb;
+            border-radius: 4px;
+            background: #eff6ff;
+            outline: none;
+        }
+
+        .answer-input:focus {
+            background: #dbeafe;
+        }
+
+        .answer-input:disabled {
+            background: transparent;
+            color: #64748b;
+            font-style: italic;
+            border-bottom: 1px solid #94a3b8;
+        }
+
+        .answer-input.correct {
+            background: #dcfce7;
+            border-bottom: 2px solid #16a34a;
+            color: #15803d;
+        }
+
+        .answer-input.incorrect {
+            background: #fee2e2;
+            border-bottom: 2px solid #dc2626;
+            color: #dc2626;
+        }
+
+        .feedback {
+            font-size: 18px;
+            font-weight: bold;
+            margin-left: 4px;
+        }
+
+        .success-text {
+            color: #16a34a;
+        }
+
+        .error-text {
+            color: #dc2626;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        button {
+            border: none;
+            border-radius: 7px;
+            padding: 13px 20px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            opacity: 0.85;
+        }
+
+        .submit-btn {
+            background: #2563eb;
+            color: white;
+            flex: 1;
+        }
+
+        .reset-btn {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .solution-btn {
+            background: #334155;
+            color: white;
+        }
+
+        #validation-message {
+            color: #dc2626;
+            margin-top: 15px;
+        }
+
+        #result {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 25px;
+            margin-top: 25px;
+        }
+
+        #score {
+            font-size: 48px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .progress {
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 20px 0;
+        }
+
+        #progress-bar {
+            height: 100%;
+            width: 0;
+            background: #2563eb;
+            transition: width 0.5s ease;
+        }
+
+        #solution {
+            display: none;
+            background: #f0fdf4;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        .solution-answer {
+            color: #15803d;
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #94a3b8;
+            text-align: center;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+
+            .container {
+                padding: 15px;
+            }
+
+            .conversation {
+                padding: 15px;
+            }
+
+            .speaker {
+                width: 75px;
+                font-size: 13px;
+            }
+
+            .sentence {
+                font-size: 15px;
+            }
+
+            .answer-input {
+                width: 75px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="brand">PDFAssess</div>
+
+        <div class="subtitle">
+            Interactive PDF Assessment Platform
+        </div>
+
+        <hr>
+
+        <h1>Unit 1 — Lesson 2</h1>
+
+        <div class="instructions">
+            <strong>Exercise 1</strong><br>
+            Complete the conversation.
+        </div>
+
+        <div id="conversation" class="conversation"></div>
+
+        <div id="validation-message" role="alert"></div>
+
+        <div class="buttons">
+
+            <button class="submit-btn" onclick="validateAnswers()">
+                Submit Answers
+            </button>
+
+            <button class="reset-btn" onclick="resetExercise()">
+                Reset
+            </button>
+
+            <button class="solution-btn" onclick="showSolution()">
+                Show Solution
+            </button>
+
+        </div>
+
+        <div id="result" aria-live="polite">
+
+            <h2>Assessment Results</h2>
+
+            <div id="score">0%</div>
+
+            <div class="progress">
+                <div id="progress-bar"></div>
+            </div>
+
+            <p id="total-result"></p>
+
+            <strong id="result-message"></strong>
+
+        </div>
+
+        <div id="solution">
+
+            <h2>Correct Conversation</h2>
+
+            <div id="solution-content"></div>
+
+        </div>
+
+        <footer>
+            PDFAssess v1.0 |
+            Spectrum Workbook 2 |
+            Unit 1 — Lesson 2 — Exercise 1
+        </footer>
+
+    </div>
+
+    <script>
+
+        const exercise = {
+            id: "unit-1-lesson-2-exercise-1",
+            unit: 1,
+            lesson: 2,
+            exerciseNumber: 1,
+            pdfPage: 6,
+            printedPage: 2,
+            type: "FILL_IN_THE_BLANK",
+            instructions: "Complete the conversation.",
+
+            conversation: [
+                {
+                    speaker: "Carmen",
+                    segments: [
+                        "Excuse ",
+                        {
+                            id: "example-1",
+                            acceptedValues: ["me"],
+                            isExample: true,
+                            points: 0
+                        },
+                        ", are you Mr. Wilson, the store manager?"
+                    ]
+                },
+                {
+                    speaker: "Mr. Wilson",
+                    segments: [
+                        "Yes, ",
+                        {
+                            id: "q1",
+                            acceptedValues: ["I am"],
+                            isExample: false,
+                            points: 1
+                        },
+                        "."
+                    ]
+                },
+                {
+                    speaker: "Carmen",
+                    segments: [
+                        {
+                            id: "q2",
+                            acceptedValues: ["I'm", "I am"],
+                            isExample: false,
+                            points: 1
+                        },
+                        " Carmen Moreno, the new salesclerk."
+                    ]
+                },
+                {
+                    speaker: "Mr. Wilson",
+                    segments: [
+                        "Oh, yes. How do ",
+                        {
+                            id: "q3",
+                            acceptedValues: ["you"],
+                            isExample: false,
+                            points: 1
+                        },
+                        " do?"
+                    ]
+                },
+                {
+                    speaker: "Carmen",
+                    segments: [
+                        "Hello. ",
+                        {
+                            id: "q4",
+                            acceptedValues: ["I"],
+                            isExample: false,
+                            points: 1
+                        },
+                        " hope I'm not late."
+                    ]
+                },
+                {
+                    speaker: "Mr. Wilson",
+                    segments: [
+                        "No, not at all."
+                    ]
+                }
+            ]
+        };
+
+        const questions = exercise.conversation
+            .flatMap(line => line.segments)
+            .filter(segment => typeof segment === "object");
+
+        const scoredQuestions = questions.filter(
+            question => !question.isExample
+        );
+
+        function renderConversation() {
+
+            const container = document.getElementById(
+                "conversation"
+            );
+
+            container.innerHTML = "";
+
+            exercise.conversation.forEach(line => {
+
+                const row = document.createElement("div");
+                row.className = "conversation-row";
+
+                const speaker = document.createElement("div");
+                speaker.className = "speaker";
+                speaker.textContent = line.speaker;
+
+                const sentence = document.createElement("div");
+                sentence.className = "sentence";
+
+                line.segments.forEach(segment => {
+
+                    if (typeof segment === "string") {
+
+                        sentence.appendChild(
+                            document.createTextNode(segment)
+                        );
+
+                        return;
+                    }
+
+                    const input = document.createElement("input");
+
+                    input.type = "text";
+                    input.id = segment.id;
+                    input.className = "answer-input";
+                    input.autocomplete = "off";
+                    input.placeholder = "...";
+                    input.spellcheck = false;
+
+                    input.setAttribute(
+                        "aria-label",
+                        `${line.speaker}, blank ${segment.id}`
+                    );
+
+                    if (segment.isExample) {
+
+                        input.value = segment.acceptedValues[0];
+                        input.disabled = true;
+                        input.title = "Completed example";
+
+                    } else {
+
+                        input.addEventListener(
+                            "input",
+                            clearResults
+                        );
+
+                    }
+
+                    const feedback = document.createElement("span");
+
+                    feedback.id = `feedback-${segment.id}`;
+                    feedback.className = "feedback";
+
+                    sentence.appendChild(input);
+                    sentence.appendChild(feedback);
+                });
+
+                row.appendChild(speaker);
+                row.appendChild(sentence);
+                container.appendChild(row);
+            });
+        }
+
+        function normalizeText(text) {
+
+            return text
+                .normalize("NFKC")
+                .toLowerCase()
+                .replace(/[‘’]/g, "'")
+                .replace(/[.,!?;:]/g, "")
+                .replace(/\s+/g, " ")
+                .trim();
+        }
+
+        function isAnswerCorrect(userAnswer, acceptedValues) {
+
+            const normalizedAnswer = normalizeText(userAnswer);
+
+            return acceptedValues.some(
+                value => normalizeText(value) === normalizedAnswer
+            );
+        }
+
+        function markAnswer(questionId, isCorrect) {
+
+            const input = document.getElementById(questionId);
+
+            const feedback = document.getElementById(
+                `feedback-${questionId}`
+            );
+
+            input.classList.remove("correct", "incorrect");
+
+            input.classList.add(
+                isCorrect ? "correct" : "incorrect"
+            );
+
+            feedback.textContent = isCorrect ? "✓" : "✗";
+
+            feedback.className = isCorrect
+                ? "feedback success-text"
+                : "feedback error-text";
+
+            feedback.setAttribute(
+                "aria-label",
+                isCorrect ? "Correct" : "Incorrect"
+            );
+
+            input.setAttribute(
+                "aria-invalid",
+                String(!isCorrect)
+            );
+        }
+
+        function validateAnswers() {
+
+            clearResults();
+
+            const unanswered = scoredQuestions.filter(question => {
+
+                const input = document.getElementById(question.id);
+
+                return input.value.trim() === "";
+            });
+
+            if (unanswered.length > 0) {
+
+                document.getElementById(
+                    "validation-message"
+                ).textContent =
+                    "Please complete all blanks before submitting.";
+
+                document.getElementById(unanswered[0].id).focus();
+
+                return;
+            }
+
+            let totalScore = 0;
+
+            const maxScore = scoredQuestions.reduce(
+                (sum, question) => sum + question.points,
+                0
+            );
+
+            const answerResults = [];
+
+            scoredQuestions.forEach(question => {
+
+                const userAnswer = document.getElementById(
+                    question.id
+                ).value;
+
+                const isCorrect = isAnswerCorrect(
+                    userAnswer,
+                    question.acceptedValues
+                );
+
+                const awardedPoints = isCorrect
+                    ? question.points
+                    : 0;
+
+                totalScore += awardedPoints;
+
+                markAnswer(question.id, isCorrect);
+
+                answerResults.push({
+                    questionId: question.id,
+                    userAnswer: userAnswer,
+                    acceptedValues: question.acceptedValues,
+                    isCorrect: isCorrect,
+                    awardedPoints: awardedPoints,
+                    maxPoints: question.points
+                });
+            });
+
+            const percentage = Math.round(
+                totalScore / maxScore * 100
+            );
+
+            const assessmentResult = {
+                exerciseId: exercise.id,
+                exerciseType: exercise.type,
+                unit: exercise.unit,
+                lesson: exercise.lesson,
+                exerciseNumber: exercise.exerciseNumber,
+                totalQuestions: scoredQuestions.length,
+                correctAnswers: answerResults.filter(
+                    answer => answer.isCorrect
+                ).length,
+                totalScore: totalScore,
+                maxScore: maxScore,
+                percentage: percentage,
+                answers: answerResults,
+                completedAt: new Date().toISOString()
+            };
+
+            displayResults(assessmentResult);
+
+            window.parent?.postMessage(
+                {
+                    type: 'exercise:progress',
+                    payload: {
+                        completion: 100,
+                        score: percentage,
+                    },
+                },
+                '*',
+            );
+
+            console.log(
+                "PDFAssess Assessment Result:",
+                JSON.stringify(assessmentResult, null, 2)
+            );
+
+            return assessmentResult;
+        }
+
+        function displayResults(result) {
+
+            document.getElementById("result").style.display =
+                "block";
+
+            const scoreElement = document.getElementById("score");
+
+            scoreElement.textContent =
+                `${result.percentage}%`;
+
+            const progressBar = document.getElementById(
+                "progress-bar"
+            );
+
+            progressBar.style.width =
+                `${result.percentage}%`;
+
+            document.getElementById("total-result").textContent =
+                `Correct answers: ${result.correctAnswers}` +
+                ` / ${result.totalQuestions}`;
+
+            let message;
+            let color;
+
+            if (result.percentage === 100) {
+
+                message = "Excellent! All answers are correct.";
+                color = "#16a34a";
+
+            } else if (result.percentage >= 75) {
+
+                message = "Very good! Review the incorrect answers.";
+                color = "#2563eb";
+
+            } else if (result.percentage >= 50) {
+
+                message = "Good effort. Keep practicing.";
+                color = "#d97706";
+
+            } else {
+
+                message = "Review the conversation and try again.";
+                color = "#dc2626";
+            }
+
+            const resultMessage = document.getElementById(
+                "result-message"
+            );
+
+            resultMessage.textContent = message;
+            resultMessage.style.color = color;
+
+            scoreElement.style.color = color;
+            progressBar.style.background = color;
+        }
+
+        function showSolution() {
+
+            const solution = document.getElementById("solution");
+
+            if (solution.style.display === "block") {
+
+                solution.style.display = "none";
+                return;
+            }
+
+            const content = document.getElementById(
+                "solution-content"
+            );
+
+            content.innerHTML = "";
+
+            exercise.conversation.forEach(line => {
+
+                const paragraph = document.createElement("p");
+
+                const speaker = document.createElement("strong");
+
+                speaker.textContent = `${line.speaker}: `;
+
+                paragraph.appendChild(speaker);
+
+                line.segments.forEach(segment => {
+
+                    if (typeof segment === "string") {
+
+                        paragraph.appendChild(
+                            document.createTextNode(segment)
+                        );
+
+                    } else {
+
+                        const answer = document.createElement("span");
+
+                        answer.className = "solution-answer";
+                        answer.textContent = segment.acceptedValues[0];
+
+                        paragraph.appendChild(answer);
+                    }
+                });
+
+                content.appendChild(paragraph);
+            });
+
+            solution.style.display = "block";
+        }
+
+        function clearResults() {
+
+            document.getElementById("result").style.display =
+                "none";
+
+            document.getElementById(
+                "validation-message"
+            ).textContent = "";
+
+            document.querySelectorAll(".answer-input")
+                .forEach(input => {
+
+                    input.classList.remove(
+                        "correct",
+                        "incorrect"
+                    );
+
+                    input.removeAttribute("aria-invalid");
+                });
+
+            document.querySelectorAll(".feedback")
+                .forEach(feedback => {
+
+                    feedback.textContent = "";
+                    feedback.removeAttribute("aria-label");
+                });
+        }
+
+        function resetExercise() {
+
+            renderConversation();
+
+            clearResults();
+
+            document.getElementById("solution").style.display =
+                "none";
+
+            document.getElementById("progress-bar").style.width =
+                "0%";
+        }
+
+        renderConversation();
+
+    </script>
+
+</body>
+
+</html>

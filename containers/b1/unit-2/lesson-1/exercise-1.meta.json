@@ -1,0 +1,10 @@
+{
+  "title": "Opinion Paragraph",
+  "type": "WRITING",
+  "description": "Write an opinion paragraph with clear reasons.",
+  "estimatedMinutes": 12,
+  "difficulty": "medium",
+  "pdfPage": 8,
+  "printedPage": 8,
+  "maxScore": 100
+}

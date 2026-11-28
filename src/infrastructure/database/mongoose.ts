@@ -6,6 +6,8 @@ export async function connectMongo(): Promise<void> {
   const config = getConfig();
   await mongoose.connect(config.MONGODB_URI, {
     dbName: undefined,
+    serverSelectionTimeoutMS: 5000,
+    connectTimeoutMS: 5000,
   });
 }
 
