@@ -8,6 +8,7 @@ This repository now implements:
 
 - **Step 1 (Foundation)**
 - **Sprint 2 foundation for PDF Analysis and interactive field detection**
+- **Dynamic Exercise Container Platform (v1.0)**
 
 ### Implemented
 
@@ -39,6 +40,24 @@ This repository now implements:
     - `GET /api/v1/documents/:id/fields`
     - `PATCH /api/v1/documents/:id/fields/:fieldId`
   - Optional annotated preview image generation
+- Dynamic exercise container module:
+  - Filesystem discovery from `EXERCISE_CONTAINERS_PATH`
+  - Course/unit/lesson/exercise hierarchy generation
+  - Optional metadata extraction (`*.meta.json`, `*.json`, `metadata.json`)
+  - Secure path resolution and traversal prevention for content/assets
+  - Exercise endpoints:
+    - `GET /api/v1/exercises/stats`
+    - `GET /api/v1/exercises`
+    - `GET /api/v1/courses`
+    - `GET /api/v1/exercises/:exerciseId`
+    - `GET /api/v1/exercises/:exerciseId/content`
+    - `GET /api/v1/exercises/:exerciseId/assets/*`
+    - `POST /api/v1/exercises/refresh` (ADMIN)
+- Frontend app (`frontend/`) with:
+  - Course tree explorer + exercise library dashboard
+  - Search + stats summary
+  - Universal iframe exercise viewer
+  - `postMessage` progress capture persisted in `localStorage`
 
 ### Not Yet Implemented
 
@@ -59,10 +78,13 @@ src/
     auth/
     analysis/
     documents/
+    exercises/
     health/
   routes/
   scripts/
   shared/
+frontend/
+containers/
 tests/
 docs/
 ```
@@ -99,6 +121,12 @@ npm run dev
 npm test
 ```
 
+1. Start frontend app:
+
+```bash
+npm run frontend:dev
+```
+
 ## Scripts
 
 - `npm run dev` — start in watch mode
@@ -111,6 +139,11 @@ npm test
 - `npm run seed` — seed admin and student users
 - `npm run sample:register` — register the local sample workbook as a document version
 - `npm run sample:analyze` — analyze sample PDF pages 6–8 and generate preview images
+- `npm run frontend:dev` — start Vite frontend dev server
+- `npm run frontend:typecheck` — typecheck frontend app
+- `npm run frontend:test` — run frontend tests
+- `npm run frontend:build` — build frontend app
+- `npm --prefix frontend run test:e2e` — run frontend Playwright smoke tests
 
 ## Coordinate Convention
 

@@ -1,0 +1,10 @@
+{
+  "title": "Greetings Match",
+  "type": "MATCHING",
+  "description": "Match common greetings with contexts.",
+  "estimatedMinutes": 8,
+  "difficulty": "easy",
+  "pdfPage": 6,
+  "printedPage": 6,
+  "maxScore": 100
+}

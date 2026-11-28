@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Greetings Match</title>
+    <link rel="stylesheet" href="./assets/style.css" />
+</head>
+
+<body>
+    <main>
+        <h1>Greetings Match</h1>
+        <p>Match each phrase to the right situation.</p>
+        <ol>
+            <li>Hello</li>
+            <li>Good morning</li>
+            <li>Good night</li>
+        </ol>
+        <button id="complete">Mark Complete</button>
+    </main>
+    <script>
+        const button = document.getElementById('complete');
+        button?.addEventListener('click', () => {
+            window.parent?.postMessage(
+                {
+                    type: 'exercise:progress',
+                    payload: {
+                        completion: 100,
+                        answers: 3,
+                        score: 100,
+                    },
+                },
+                '*',
+            );
+        });
+    </script>
+</body>
+
+</html>

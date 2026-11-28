@@ -17,6 +17,8 @@ const envSchema = z.object({
   OBJECT_STORAGE_PROVIDER: z.enum(['local', 's3']).default('local'),
   LOCAL_STORAGE_ROOT: z.string().default('./.local-storage'),
   CORS_ORIGINS: z.string().default('http://localhost:5173'),
+  FRONTEND_ORIGIN: z.string().default('http://localhost:5173'),
+  EXERCISE_CONTAINERS_PATH: z.string().default('./containers'),
   SAMPLE_PDF_PATH: z.string().default('./samples/pdfs/level2wb.pdf'),
   ANALYSIS_MAX_PAGES_PER_JOB: z.coerce.number().int().positive().default(5),
   ANALYSIS_MAX_FILE_SIZE_MB: z.coerce.number().int().positive().default(200),

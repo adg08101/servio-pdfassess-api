@@ -15,6 +15,8 @@ export async function registerDocsPlugins(app: FastifyInstance): Promise<void> {
         { name: 'auth', description: 'Authentication and sessions' },
         { name: 'documents', description: 'PDF document import and metadata' },
         { name: 'analysis', description: 'PDF analysis and detected interactive fields' },
+        { name: 'exercises', description: 'Dynamic exercise discovery and delivery' },
+        { name: 'courses', description: 'Dynamic course hierarchy from exercise containers' },
       ],
     },
   });
